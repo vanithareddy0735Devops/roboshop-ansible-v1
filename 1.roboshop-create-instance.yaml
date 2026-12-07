@@ -17,3 +17,7 @@
      region: us-east-1
     loop: "{{ instance_list }}"
     when: action == "create"
+    register: ec2-output
+
+ # - name: get ip address
+    
