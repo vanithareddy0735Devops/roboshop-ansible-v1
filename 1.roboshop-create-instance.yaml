@@ -19,5 +19,7 @@
     when: action == "create"
     register: ec2_output
 
- # - name: get ip address
+  - name: get ip address
+    debug: 
+     msg: "{{ ec2_output }}"
     
