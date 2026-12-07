@@ -14,7 +14,6 @@
      security_groups:
      - roboshop-common
      - "roboshop-{{ item }}"
-     network_interfaces:
-      - assign_public_ip: true
+     region: us-east-1
     loop: "{{ instance_list }}"
     when: action == "create"
