@@ -31,6 +31,24 @@
      overwrite: true
     loop: "{{ ec2_output.results }}"
     when: action == "create"
-    
+
+  - name: delete route 53 record
+    amazon.aws.route53:
+     state: absent
+     zone: "{{ domain_name }}"
+     record: "{{ item }}.{{ domain_name }}"
+     type: A 
+     ttl: 1
+    loop: "{{ instance_list }}"
+    when: action == "delete"
+
+  - name: delete instance
+    amazon.aws.ec2_instance: 
+     state: "absent"
+     region: us-east-1
+     name: "roboshop-{{ item }}"
+     wait: false
+    loop: "{{ instance_list }}"
+    when: action == "delete"
     
     
