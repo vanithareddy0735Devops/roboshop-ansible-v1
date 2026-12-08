@@ -13,6 +13,6 @@
 
   - name: enable and start mysql
     service:
-     name: redis
-     state: mysql-server
+     name: mysql-server
+     state: started
      enabled: yes
