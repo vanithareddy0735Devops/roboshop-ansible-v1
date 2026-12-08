@@ -1,0 +1,20 @@
+- name: roboshop mongodb
+  hosts: mongodb
+  become: true
+  tasks: 
+  - name: setup repo files
+    ansible.builtin.copy:
+        src: mongo.repo
+        dest: /etc/yum.repos.d/mongo.repo
+
+  - name: install mongodb
+    package:
+     name: mongodb-org
+     state: present
+
+  - name: enable and start mongodb
+    service:
+     name: mongodb
+     state: started
+     enabled: yes
+     
