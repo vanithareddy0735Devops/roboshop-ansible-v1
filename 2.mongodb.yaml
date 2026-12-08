@@ -25,3 +25,7 @@
      replace: '0.0.0.0'
      backup: false
      
+  - name: restart mongodb
+    service:
+     name: mongod
+     state: restarted
