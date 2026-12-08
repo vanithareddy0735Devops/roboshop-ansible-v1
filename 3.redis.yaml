@@ -10,3 +10,9 @@
     package:
      name: redis
      state: present
+    
+  - name: enable and start redis
+    service:
+     name: redis
+     state: started
+     enabled: yes
