@@ -10,9 +10,26 @@
     package:
      name: redis
      state: present
+
+  - name: replace text
+    replace: 
+     path: /etc/redis/redis.conf
+     regexp: '127.0.0.1'
+     replace: '0.0.0.0'
+     backup: false
+
+  - name: change protected mode value
+    lineinfile:
+     path: /etc/redis/redis.conf
+     regexp: 'protected-mode yes'
+     line: 'protected-mode no'
     
   - name: enable and start redis
     service:
      name: redis
      state: started
      enabled: yes
+
+  
+    
+     
