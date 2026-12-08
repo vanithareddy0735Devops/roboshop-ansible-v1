@@ -1,12 +1,18 @@
 - name: roboshop redis
-  hosts: redis
+  hosts: mysql
   become: yes
 
   tasks: 
   - name: enable dnf module using command
-    command: dnf module enable redis:7 -y
+    command: dnf module enable mysql:8.4 -y
   
   - name: install redis
     package:
-     name: redis
+     name: mysql-server
      state: present
+
+  - name: enable and start mysql
+    service:
+     name: redis
+     state: mysql-server
+     enabled: yes

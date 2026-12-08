@@ -2,7 +2,7 @@
   hosts: local
   connection: local
   vars:
-   instance_list: [ "mongodb", "redis", "rabbitmq" ]
+   instance_list: [ "mysql", "rabbitmq" ]
    action: create
    ami_id: ami-0055977a6e828a4f4
    domain_name: devopsvanitha.store
